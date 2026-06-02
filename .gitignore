@@ -26,3 +26,13 @@ obj/
 pkg/
 release/wi-kubernetes-manifests.yaml
 vendor/
+docs/scripts/exp-2-network-1000.json
+docs/scripts/exp-2-network-2000.json
+docs/scripts/exp-2-network-500.json
+docs/scripts/Exp-2-100-load-test-results.json
+docs/scripts/Exp-2-500-load-test-results.json
+docs/scripts/Exp-2-1000-load-test-results.json
+docs/scripts/Exp-2-1500-load-test-results.json
+docs/scripts/stress-results-100.json
+docs/scripts/stress-results-500.json
+docs/scripts/stress-results-1000.json
