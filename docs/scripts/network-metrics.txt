@@ -1,0 +1,151 @@
+Exp-2:
+
+Sharfuzzamans-MacBook-Air:scripts sharfuzzamansajib$ ./metrics.sh exp-2-network-500.json ""
+Service Endpoint               Total Requests  Success  Failed   Redirects  Avg Latency (ms) P95 Latency  Connection Delay Network Fault  
+
+frontend-external              2203            2073     130      0                           16264        8                             
+
+cartservice                    2192            2190     2        0                           5812         0                             
+http://34.52.189.173/cart/checkout 2191            0        2191     0          138.97           406          0                             
+
+http://34.52.189.173/product/66VCHSJNUP 2195            2177     18       0                           5799         2                             
+
+
+Sharfuzzamans-MacBook-Air:scripts sharfuzzamansajib$ ./metrics.sh exp-2-network-1000.json ""
+Service Endpoint               Total Requests  Success  Failed   Redirects  Avg Latency (ms) P95 Latency  Connection Delay Network Fault  
+
+frontend-external              5139            2742     2397     0                           21613        7                             
+
+cartservice                    5128            3137     1991     0                           9509         0                             
+
+http://34.52.189.173/cart/checkout 5128            0        5128     0                           2381         0                             
+
+http://34.52.189.173/product/66VCHSJNUP 5131            3255     1876     0                           10419        1                   
+
+
+
+
+Sharfuzzamans-MacBook-Air:scripts sharfuzzamansajib$ ./metrics.sh exp-2-network-2000.json ""
+Service Endpoint               Total Requests  Success  Failed   Redirects  Avg Latency (ms) P95 Latency  Connection Delay Network Fault  
+
+
+frontend-external              23207           2176     21031    0                           10719        0                             
+
+cartservice                    23176           2300     20876    0                           9487         42                            
+
+
+http://34.52.189.173/cart/checkout 23157           0        23157    0                           4964         0                             
+
+
+http://34.52.189.173/product/66VCHSJNUP 23196           2412     20784    0                           9859         0                             
+Sharfuzzamans-MacBook-Air:scripts sharfuzzamansajib$ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    For 2000 users:
+  
+  
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 92736  206.817638/s
+    checks_succeeded...................: 7.42%  6888 out of 92736
+    checks_failed......................: 92.57% 85848 out of 92736
+
+    ✗ status ok
+      ↳  7% — ✓ 6888 / ✗ 85848
+
+    HTTP
+    http_req_duration.......................................................: avg=3.93s  min=0s      med=3.41s  max=23.02s p(90)=7.91s  p(95)=9.53s 
+      { expected_response:true }............................................: avg=4.99s  min=86.42ms med=3.71s  max=18.11s p(90)=11.39s p(95)=14.44s
+    http_req_failed.........................................................: 92.57% 85848 out of 92736
+    http_reqs...............................................................: 92736  206.817638/s
+
+    EXECUTION
+    iteration_duration......................................................: avg=18.86s min=1.15s   med=17.27s max=2m1s   p(90)=28.19s p(95)=33.51s
+    iterations..............................................................: 23155  51.639734/s
+    vus.....................................................................: 1      min=1              max=2000
+    vus_max.................................................................: 2000   min=2000           max=2000
+
+    NETWORK
+    data_received...........................................................: 374 MB 834 kB/s
+    data_sent...............................................................: 11 MB  24 kB/s
+
+
+  For 1000 users:
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 20526  87.501125/s
+    checks_succeeded...................: 44.49% 9134 out of 20526
+    checks_failed......................: 55.50% 11392 out of 20526
+
+    ✗ status ok
+      ↳  44% — ✓ 9134 / ✗ 11392
+
+    HTTP
+    http_req_duration.......................................................: avg=5.19s  min=0s      med=3.18s  max=26.48s p(90)=16.68s p(95)=19.47s
+      { expected_response:true }............................................: avg=6.91s  min=85.97ms med=5.16s  max=26.48s p(90)=17.78s p(95)=19.8s 
+    http_req_failed.........................................................: 55.50% 11392 out of 20526
+    http_reqs...............................................................: 20526  87.501125/s
+
+    EXECUTION
+    iteration_duration......................................................: avg=23.44s min=1.36s   med=23.92s max=2m1s   p(90)=34.7s  p(95)=37.36s
+    iterations..............................................................: 5125   21.847572/s
+    vus.....................................................................: 165    min=4              max=1000
+    vus_max.................................................................: 1000   min=1000           max=1000
+
+    NETWORK
+    data_received...........................................................: 115 MB 489 kB/s
+    data_sent...............................................................: 2.5 MB 11 kB/s
+
+
+
+
+running (3m54.6s), 0000/1000 VUs, 5125 complete and 14 interrupted iterations
+network ✓ [======================================] 0000/1000 VUs  3m40s
+
+  For 500 users:
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......................: 8781   61.679809/s
+    checks_succeeded...................: 73.34% 6440 out of 8781
+    checks_failed......................: 26.65% 2341 out of 8781
+
+    ✗ status ok
+      ↳  73% — ✓ 6440 / ✗ 2341
+
+    HTTP
+    http_req_duration.......................................................: avg=3.21s  min=0s      med=2.12s  max=17.9s p(90)=7.82s  p(95)=13.2s 
+      { expected_response:true }............................................: avg=4.33s  min=82.57ms med=3.25s  max=17.9s p(90)=9.69s  p(95)=14.27s
+    http_req_failed.........................................................: 26.65% 2341 out of 8781
+    http_reqs...............................................................: 8781   61.679809/s
+
+    EXECUTION
+    iteration_duration......................................................: avg=15.71s min=1.32s   med=14.98s max=2m1s  p(90)=27.68s p(95)=31.72s
+    iterations..............................................................: 2190   15.383075/s
+    vus.....................................................................: 1      min=1            max=500
+    vus_max.................................................................: 500    min=500          max=500
+
+    NETWORK
+    data_received...........................................................: 58 MB  405 kB/s
+    data_sent...............................................................: 1.1 MB 7.5 kB/s
+
+
+
+
+running (2m22.4s), 000/500 VUs, 2190 complete and 13 interrupted iterations
+network ✓ [======================================] 000/500 VUs  2m0s

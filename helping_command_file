@@ -1,0 +1,5 @@
+#get the alloydb id
+gcloud alloydb instances describe boutique-cluster-db-primary --cluster=boutique-cluster-db --region=europe-central2 --format="value(ipAddress)"
+
+#connect to alloydb
+psql "host=10.120.240.2 user=postgres dbname=boutique sslmode=disable"

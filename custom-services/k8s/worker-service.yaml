@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker-service
+  namespace: boutique-ext
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker-service
+  template:
+    metadata:
+      labels:
+        app: worker-service
+    spec:
+      containers:
+      - name: worker
+        image: gcr.io/project-18ee9438-b4b0-449e-ac1/worker-service
+        env:
+        - name: RABBITMQ_URL
+          value: "amqp://rabbitmq"
+        - name: CHECKOUT_SERVICE_URL
+          value: "http://checkoutservice:5050"

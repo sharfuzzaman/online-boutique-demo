@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: custom-cache
+  namespace: boutique-ext
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: custom-cache
+  template:
+    metadata:
+      labels:
+        app: custom-cache
+    spec:
+      containers:
+      - name: redis
+        image: redis:7
+        ports:
+        - containerPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: custom-cache
+  namespace: boutique-ext
+spec:
+  selector:
+    app: custom-cache
+  ports:
+  - port: 6379
+    targetPort: 6379

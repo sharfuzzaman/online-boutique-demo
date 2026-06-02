@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: buffer-service
+  namespace: boutique-ext
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: buffer-service
+  template:
+    metadata:
+      labels:
+        app: buffer-service
+    spec:
+      containers:
+      - name: buffer-service
+        image: gcr.io/project-18ee9438-b4b0-449e-ac1/buffer-service
+        ports:
+        - containerPort: 3000
+        env:
+        - name: RABBITMQ_URL
+          value: "amqp://rabbitmq"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: buffer-service
+  namespace: boutique-ext
+spec:
+  selector:
+    app: buffer-service
+  ports:
+  - port: 80
+    targetPort: 3000
